@@ -7,7 +7,7 @@ import {
     verifyOtp,
     resetPassword, getUserDetailsById, resendOtp, updateUser
 } from '../controllers/authController.js';
-import { protect } from '../middlewares/authMiddleware.js';
+import { verifyToken } from '../middlewares/authMiddleware.js';
 import upload from '../middlewares/upload.js';
 
 const router = express.Router();
@@ -20,7 +20,6 @@ router.post('/resend-otp', resendOtp);
 router.post('/verify-otp', verifyOtp);
 router.post('/reset-password', resetPassword);
 router.put('/user/update/:id', upload.single('profileImage'), updateUser);
-// router.get('/users', protect, getUserDetailsById);
-router.get('/user', protect, getUserDetailsById);
+router.get('/user', verifyToken, getUserDetailsById);
 
 export default router;
