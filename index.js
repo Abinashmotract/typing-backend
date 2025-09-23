@@ -18,7 +18,7 @@ app.use(express.json());
 
 // 👉 Enable CORS for your frontend
 app.use(cors({
-  origin: 'https://typing-maker.netlify.app', // frontend URL
+  origin: 'https://typing-text.onrender.com', // frontend URL
   credentials: true
 }));
 
