@@ -18,7 +18,7 @@ app.use(express.json());
 
 // 👉 Enable CORS for your frontend
 app.use(cors({
-  origin: 'https://typing-text.onrender.com', // frontend URL
+  origin: 'https://lucent-beijinho-0101f1.netlify.app', // frontend URL
   credentials: true
 }));
 
